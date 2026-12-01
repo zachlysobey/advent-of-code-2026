@@ -23,5 +23,6 @@ func main() {
 		}
 		counts[id]++
 	}
+	log.Printf("unique ids: %d", len(counts))
 	log.Println(counts)
 }
