@@ -13,8 +13,7 @@ func main() {
 		log.Fatal(err)
 	}
 	inputString := string(input)
-	log.Println(inputString)
-	idStrings := strings.Fields(string(input))
+	idStrings := strings.Fields(inputString)
 	log.Printf("id count: %d", len(idStrings))
 	counts := make(map[int]int)
 	for _, idString := range idStrings {
