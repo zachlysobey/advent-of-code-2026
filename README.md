@@ -1,2 +1,2 @@
 # advent-of-code-2026
-2026's Advent of Code (AOC)
+2026's [Advent of Code](https://adventofcode.com/2026) (AOC)
