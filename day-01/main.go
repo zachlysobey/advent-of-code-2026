@@ -38,5 +38,8 @@ func main() {
 	slices.SortFunc(idCounts, func(a, b idCount) int {
 		return cmp.Compare(b.count, a.count)
 	})
-	log.Println(idCounts)
+	if idCounts[2].count == idCounts[3].count {
+		log.Fatal("tie found")
+	}
+	log.Printf("3 most common ids: %d, %d, %d", idCounts[0].id, idCounts[1].id, idCounts[2].id)
 }
