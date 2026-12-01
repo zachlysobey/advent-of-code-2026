@@ -1,9 +1,9 @@
 package main
 
 import (
-	"fmt"
 	"log"
 	"os"
+	"strings"
 )
 
 func main() {
@@ -11,5 +11,8 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println(input)
+	inputString := string(input)
+	log.Println(inputString)
+	ids := strings.Fields(string(input))
+	log.Printf("id count: %d", len(ids))
 }
