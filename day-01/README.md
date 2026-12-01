@@ -7,3 +7,9 @@
 ```sh
 go run .
 ```
+
+## Format
+
+```sh
+gofmt -w main.go
+```
