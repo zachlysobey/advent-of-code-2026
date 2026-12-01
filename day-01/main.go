@@ -39,9 +39,19 @@ func main() {
 		return cmp.Compare(b.count, a.count)
 	})
 	if idCounts[2].count == idCounts[3].count {
-		log.Fatal("tie found")
+		log.Fatal("top 3 most common ids tie found")
 	}
 	log.Printf("3 most common ids: %d, %d, %d", idCounts[0].id, idCounts[1].id, idCounts[2].id)
-	product := idCounts[0].id * idCounts[1].id * idCounts[2].id
-	log.Printf("id product: %d", product)
+	mostCommonProduct := idCounts[0].id * idCounts[1].id * idCounts[2].id
+	log.Printf("id product: %d", mostCommonProduct)
+
+	slices.Reverse(idCounts)
+
+	if idCounts[2].count == idCounts[3].count {
+		log.Fatal("top 3 least common ids tie found")
+	}
+
+	log.Printf("3 least common ids: %d, %d, %d", idCounts[0].id, idCounts[1].id, idCounts[2].id)
+	leastCommonProduct := idCounts[0].id * idCounts[1].id * idCounts[2].id
+	log.Printf("id product: %d", leastCommonProduct)
 }
