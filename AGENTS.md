@@ -9,7 +9,7 @@
 
 ## Commits
 
-- Prefix commit messages with `day <n>: `, e.g. `day 1: add input parsing`.
+- Prefix commit messages with `day <nn>: ` (zero-padded), e.g. `day 01: add input parsing`.
 
 ## Notes
 
