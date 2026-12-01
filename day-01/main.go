@@ -1,8 +1,10 @@
 package main
 
 import (
+	"cmp"
 	"log"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -24,5 +26,17 @@ func main() {
 		counts[id]++
 	}
 	log.Printf("unique ids: %d", len(counts))
-	log.Println(counts)
+
+	type idCount struct {
+		id    int
+		count int
+	}
+	var idCounts []idCount
+	for id, count := range counts {
+		idCounts = append(idCounts, idCount{id: id, count: count})
+	}
+	slices.SortFunc(idCounts, func(a, b idCount) int {
+		return cmp.Compare(b.count, a.count)
+	})
+	log.Println(idCounts)
 }
