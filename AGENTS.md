@@ -7,6 +7,10 @@
 - The language may change partway through the year, so don't assume Go for later days.
 - Each day has a minimal `README.md`: a link to the puzzle and how to run it.
 
+## Notes
+
+- `NOTES.md` in the day's directory is where I distill the puzzle into the important bits, sketch diagrams, etc. It is gitignored. Never commit it.
+
 ## Puzzle input and text
 
 - AoC asks that puzzle text and personal puzzle inputs not be redistributed. This repo is public.
