@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"os"
 	"strings"
@@ -53,10 +54,11 @@ func main() {
 		log.Fatal(err)
 	}
 	inputString := strings.TrimSpace(string(input))
-	log.Println(inputString)
 	previous := 'r' // initial position
+	var distance int
 	for _, current := range inputString {
-		log.Printf("%c -> %c", previous, current)
+		distance += distances[pair{previous, current}]
 		previous = current
 	}
+	fmt.Printf("distance: %d\n", distance)
 }
