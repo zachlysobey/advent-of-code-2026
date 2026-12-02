@@ -3,6 +3,7 @@ package main
 import (
 	"log"
 	"os"
+	"strings"
 )
 
 func main() {
@@ -10,13 +11,11 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	inputString := string(input)
+	inputString := strings.TrimSpace(string(input))
 	log.Println(inputString)
 	previous := 'r' // initial position
-	for i, current := range inputString {
-		if i != len(inputString)-1 {
-			log.Printf("%c -> %c", previous, current)
-		}
+	for _, current := range inputString {
+		log.Printf("%c -> %c", previous, current)
 		previous = current
 	}
 }
