@@ -86,5 +86,5 @@ func main() {
 	fmt.Printf("distance: %d\n", distance)
 	reordered := reorderWaypoints(inputString)
 	reorderedDistance := calculateDistance(reordered)
-	fmt.Printf("reordered: %d\n", reorderedDistance)
+	fmt.Printf("reordered distance: %d\n", reorderedDistance)
 }
