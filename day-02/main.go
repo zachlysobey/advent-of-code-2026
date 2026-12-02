@@ -12,9 +12,9 @@ func main() {
 	}
 	inputString := string(input)
 	log.Println(inputString)
-	var previous rune
+	previous := 'r' // initial position
 	for i, current := range inputString {
-		if i != 0 && i != len(inputString)-1 {
+		if i != len(inputString)-1 {
 			log.Printf("%c -> %c", previous, current)
 		}
 		previous = current
