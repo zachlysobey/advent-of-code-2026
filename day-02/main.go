@@ -48,6 +48,8 @@ var distances = map[pair]int{
 	{'v', 'v'}: 6,
 }
 
+var optimizedOrder = "rvbgyo"
+
 func readInputString() string {
 	input, err := os.ReadFile("input.txt")
 	if err != nil {
@@ -66,8 +68,24 @@ func calculateDistance(inputString string) int {
 	return distance
 }
 
+func reorderWaypoints(inputString string) string {
+	count := make(map[rune]int)
+	for _, color := range inputString {
+		count[color] += 1
+	}
+	var sb strings.Builder
+	for _, r := range optimizedOrder {
+		sb.WriteString(strings.Repeat(string(r), count[r]))
+	}
+	return sb.String()
+}
+
 func main() {
 	inputString := readInputString()
 	distance := calculateDistance(inputString)
 	fmt.Printf("distance: %d\n", distance)
+	reordered := reorderWaypoints(inputString)
+	log.Printf("reordered: %s", reordered)
+	reorderedDistance := calculateDistance(reordered)
+	fmt.Printf("reordered: %d\n", reorderedDistance)
 }
