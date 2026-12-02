@@ -48,6 +48,14 @@ var distances = map[pair]int{
 	{'v', 'v'}: 6,
 }
 
+func readInputString() string {
+	input, err := os.ReadFile("input.txt")
+	if err != nil {
+		log.Fatal(err)
+	}
+	return strings.TrimSpace(string(input))
+}
+
 func calculateDistance(inputString string) int {
 	previous := 'r' // initial position
 	var distance int
@@ -59,11 +67,7 @@ func calculateDistance(inputString string) int {
 }
 
 func main() {
-	input, err := os.ReadFile("input.txt")
-	if err != nil {
-		log.Fatal(err)
-	}
-	inputString := strings.TrimSpace(string(input))
+	inputString := readInputString()
 	distance := calculateDistance(inputString)
 	fmt.Printf("distance: %d\n", distance)
 }
