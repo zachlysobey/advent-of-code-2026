@@ -48,7 +48,7 @@ var distances = map[pair]int{
 	{'v', 'v'}: 6,
 }
 
-var optimizedOrder = "rvbgyo"
+const optimizedOrder = "rvbgyo"
 
 func readInputString() string {
 	input, err := os.ReadFile("input.txt")
