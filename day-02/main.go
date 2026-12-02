@@ -71,7 +71,7 @@ func calculateDistance(inputString string) int {
 func reorderWaypoints(inputString string) string {
 	count := make(map[rune]int)
 	for _, color := range inputString {
-		count[color] += 1
+		count[color]++
 	}
 	var sb strings.Builder
 	for _, r := range optimizedOrder {
