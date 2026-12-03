@@ -14,7 +14,15 @@ func readInputString() string {
 	return strings.TrimSpace(string(input))
 }
 
+func toGrid(input string) [][]rune {
+	return [][]rune{
+		{'#', '#'},
+		{'#', '#'},
+	}
+}
+
 func main() {
 	input := readInputString()
-	log.Println(input)
+	grid := toGrid(input)
+	log.Println(grid)
 }
