@@ -15,10 +15,11 @@ func readInputString() string {
 }
 
 func toGrid(input string) [][]rune {
-	return [][]rune{
-		{'#', '#'},
-		{'#', '#'},
+	var grid [][]rune
+	for _, row := range strings.Split(input, "\n") {
+		grid = append(grid, []rune(row))
 	}
+	return grid
 }
 
 func main() {
