@@ -22,8 +22,41 @@ func toGrid(input string) [][]rune {
 	return grid
 }
 
+func countSquares(grid [][]rune) int {
+	count := 0
+	gridSize := len(grid)
+	for i, row := range grid {
+		for j, maybeTl := range row {
+			if maybeTl != '#' {
+				continue
+			}
+			for k := j + 1; k < len(row); k++ {
+				maybeTr := row[k]
+				if maybeTr != '#' {
+					continue
+				}
+				// log.Printf("(%d,%d)-(%d,%d) maybe top edge", i, j, i, k)
+				edgeSize := k - j
+				bottomRow := i + edgeSize
+				if bottomRow >= gridSize {
+					continue
+				}
+				maybeBl := grid[bottomRow][j]
+				maybeBr := grid[bottomRow][k]
+				if maybeBl != '#' || maybeBr != '#' {
+					continue
+				}
+				// log.Printf("(%d,%d)-(%d,%d) (%d,%d)-(%d,%d)", i, j, i, k, bottomRow, j, bottomRow, k)
+				count++
+			}
+		}
+	}
+	return count
+}
+
 func main() {
 	input := readInputString()
 	grid := toGrid(input)
-	log.Println(grid)
+	count := countSquares(grid)
+	log.Println(count)
 }
