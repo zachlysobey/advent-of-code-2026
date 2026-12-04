@@ -8,6 +8,12 @@
 go run .
 ```
 
+## Test
+
+```sh
+go test ./...
+```
+
 ## Format
 
 ```sh
